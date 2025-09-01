@@ -1,8 +1,8 @@
 namespace pryAppRegistroVenta_Gaido
 {
-    public partial class Form1 : Form
+    public partial class frmRegistroDeVenta : Form
     {
-        public Form1()
+        public frmRegistroDeVenta()
         {
             InitializeComponent();
         }

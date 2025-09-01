@@ -1,6 +1,6 @@
 ﻿namespace pryAppRegistroVenta_Gaido
 {
-    partial class Form1
+    partial class frmRegistroDeVenta
     {
         /// <summary>
         ///  Required designer variable.
@@ -37,6 +37,7 @@
             lblCantidad = new Label();
             lblPrecioUnitario = new Label();
             btnRegistrar = new Button();
+            btnCancelar = new Button();
             SuspendLayout();
             // 
             // dtpFecha
@@ -119,11 +120,22 @@
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = false;
             // 
-            // Form1
+            // btnCancelar
+            // 
+            btnCancelar.BackColor = SystemColors.AppWorkspace;
+            btnCancelar.Location = new Point(266, 230);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(75, 23);
+            btnCancelar.TabIndex = 8;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = false;
+            // 
+            // frmRegistroDeVenta
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(714, 377);
+            ClientSize = new Size(524, 303);
+            Controls.Add(btnCancelar);
             Controls.Add(btnRegistrar);
             Controls.Add(lblPrecioUnitario);
             Controls.Add(lblCantidad);
@@ -133,7 +145,7 @@
             Controls.Add(txtProducto);
             Controls.Add(lstCantidad);
             Controls.Add(dtpFecha);
-            Name = "Form1";
+            Name = "frmRegistroDeVenta";
             Text = "App_Registro_Venta_De_Hardware";
             ResumeLayout(false);
             PerformLayout();
@@ -150,5 +162,6 @@
         private Label lblCantidad;
         private Label lblPrecioUnitario;
         private Button btnRegistrar;
+        private Button btnCancelar;
     }
 }
