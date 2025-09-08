@@ -29,15 +29,17 @@
         private void InitializeComponent()
         {
             dtpFecha = new DateTimePicker();
-            lstCantidad = new ComboBox();
-            txtProducto = new TextBox();
-            txtPrecioUnitario = new TextBox();
             lblFecha = new Label();
             lblProducto = new Label();
             lblCantidad = new Label();
             lblPrecioUnitario = new Label();
             btnRegistrar = new Button();
             btnCancelar = new Button();
+            lstProducto = new ComboBox();
+            mtbPrecioU = new MaskedTextBox();
+            nudCantidad = new NumericUpDown();
+            lblResultado = new Label();
+            ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
             SuspendLayout();
             // 
             // dtpFecha
@@ -46,29 +48,6 @@
             dtpFecha.Name = "dtpFecha";
             dtpFecha.Size = new Size(216, 23);
             dtpFecha.TabIndex = 0;
-            // 
-            // lstCantidad
-            // 
-            lstCantidad.FormattingEnabled = true;
-            lstCantidad.Items.AddRange(new object[] { "1", "2", "3", "4", "5", "6", "7" });
-            lstCantidad.Location = new Point(199, 127);
-            lstCantidad.Name = "lstCantidad";
-            lstCantidad.Size = new Size(216, 23);
-            lstCantidad.TabIndex = 1;
-            // 
-            // txtProducto
-            // 
-            txtProducto.Location = new Point(199, 90);
-            txtProducto.Name = "txtProducto";
-            txtProducto.Size = new Size(216, 23);
-            txtProducto.TabIndex = 2;
-            // 
-            // txtPrecioUnitario
-            // 
-            txtPrecioUnitario.Location = new Point(199, 160);
-            txtPrecioUnitario.Name = "txtPrecioUnitario";
-            txtPrecioUnitario.Size = new Size(216, 23);
-            txtPrecioUnitario.TabIndex = 3;
             // 
             // lblFecha
             // 
@@ -119,6 +98,7 @@
             btnRegistrar.TabIndex = 8;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = false;
+            btnRegistrar.Click += btnRegistrar_Click;
             // 
             // btnCancelar
             // 
@@ -129,24 +109,62 @@
             btnCancelar.TabIndex = 8;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.Click += btnCancelar_Click;
+            // 
+            // lstProducto
+            // 
+            lstProducto.FormattingEnabled = true;
+            lstProducto.Items.AddRange(new object[] { "computadora", "monitor", "microprocesador", "placa de video" });
+            lstProducto.Location = new Point(199, 90);
+            lstProducto.Name = "lstProducto";
+            lstProducto.Size = new Size(216, 23);
+            lstProducto.TabIndex = 9;
+            lstProducto.TextChanged += lstProducto_TextChanged;
+            // 
+            // mtbPrecioU
+            // 
+            mtbPrecioU.Location = new Point(199, 158);
+            mtbPrecioU.Mask = "000000000";
+            mtbPrecioU.Name = "mtbPrecioU";
+            mtbPrecioU.Size = new Size(216, 23);
+            mtbPrecioU.TabIndex = 10;
+            mtbPrecioU.TextChanged += mtbPrecioU_TextChanged;
+            // 
+            // nudCantidad
+            // 
+            nudCantidad.Location = new Point(199, 125);
+            nudCantidad.Name = "nudCantidad";
+            nudCantidad.Size = new Size(29, 23);
+            nudCantidad.TabIndex = 11;
+            nudCantidad.ValueChanged += nudCantidad_ValueChanged;
+            // 
+            // lblResultado
+            // 
+            lblResultado.AutoSize = true;
+            lblResultado.Location = new Point(23, 270);
+            lblResultado.Name = "lblResultado";
+            lblResultado.Size = new Size(0, 15);
+            lblResultado.TabIndex = 12;
             // 
             // frmRegistroDeVenta
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(524, 303);
+            Controls.Add(lblResultado);
+            Controls.Add(nudCantidad);
+            Controls.Add(mtbPrecioU);
+            Controls.Add(lstProducto);
             Controls.Add(btnCancelar);
             Controls.Add(btnRegistrar);
             Controls.Add(lblPrecioUnitario);
             Controls.Add(lblCantidad);
             Controls.Add(lblProducto);
             Controls.Add(lblFecha);
-            Controls.Add(txtPrecioUnitario);
-            Controls.Add(txtProducto);
-            Controls.Add(lstCantidad);
             Controls.Add(dtpFecha);
             Name = "frmRegistroDeVenta";
             Text = "App_Registro_Venta_De_Hardware";
+            ((System.ComponentModel.ISupportInitialize)nudCantidad).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -154,14 +172,15 @@
         #endregion
 
         private DateTimePicker dtpFecha;
-        private ComboBox lstCantidad;
-        private TextBox txtProducto;
-        private TextBox txtPrecioUnitario;
         private Label lblFecha;
         private Label lblProducto;
         private Label lblCantidad;
         private Label lblPrecioUnitario;
         private Button btnRegistrar;
         private Button btnCancelar;
+        private ComboBox lstProducto;
+        private MaskedTextBox mtbPrecioU;
+        private NumericUpDown nudCantidad;
+        private Label lblResultado;
     }
 }
